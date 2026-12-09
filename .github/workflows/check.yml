@@ -1,0 +1,18 @@
+
+name: DevOps avtomatik tekshirish
+
+on: [push, pull_request]
+
+jobs:
+  tekshirish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Loyihani yuklash
+        uses: actions/checkout@v4
+
+      - name: HTML faylini tekshirish
+        run: |
+          test -f index.html
+          grep -q "DevOps madaniyati" index.html
+          echo "Loyiha muvaffaqiyatli tekshirildi!"
